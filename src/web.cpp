@@ -543,7 +543,7 @@ static esp_err_t getReport(httpd_req_t* req) {
         "<section><h2>About this report</h2>"
         "<p>Times are UTC; unavailable times mean the device clock or value is unknown. "
         "Network, hardware and controller readings are collected in sequence.</p>"
-        "<p>The drive alarm may be asserted while the float gate is open; an alarm during back-off does not necessarily mean a continuing fault. "
+        "<p>The drive alarm reflects the sensed alarm relay. A back-off remains in effect even if the alarm clears. "
         "Pump volumes are estimates based on the configured pump rate.</p></section>");
     if (err != ESP_OK) return err;
     if ((err = reportFields(req, "Current conditions", status.get())) != ESP_OK ||

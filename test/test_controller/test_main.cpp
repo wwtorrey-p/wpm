@@ -145,7 +145,7 @@ void test_demand_resets_cycle_gallons() {
     r.advance(60);
     r.alarm = true;  // fault ends the call without a clean stop
     r.advance(3);
-    r.run = false;  // the drive stops once Aux opens
+    r.run = false;  // simulate the drive stopping after the fault
     r.advance(2);
     r.alarm = false;
     r.c.endBackoffNow();
@@ -169,7 +169,7 @@ void test_fault_while_running_is_immediate() {
 
 void test_stale_alarm_after_restart_is_ignored() {
     Rig r;
-    r.alarm = true;  // F26 still releasing when the pump starts
+    r.alarm = true;  // alarm is still active when the pump starts
     r.advance(10);
     r.run = true;
     r.advance(1);

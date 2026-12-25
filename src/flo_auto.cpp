@@ -34,7 +34,7 @@ void run(void* arg) {
         else if (result == FloPlanResult::NothingNew) status = "Waiting for new Flo data";
         else if (now < retryAt) status = app.floStatus();
         else if (!flo_schedule::due(now, last, app.floAnchor(), kFloMaxSpanS, retryAt, catchingUp))
-            status = "Flo update scheduled daily";
+            status = "Flo update scheduled hourly";
         if (!status.empty()) app.setFloStatus(status);
         app.unlock();
 
@@ -61,7 +61,7 @@ void run(void* arg) {
                 switch (app.commitFloRefresh(plan, usage.items, used)) {
                     case FloCommitResult::Applied:
                         catchingUp = plan.more;
-                        status = catchingUp ? "Flo update catching up" : "Flo update scheduled daily";
+                        status = catchingUp ? "Flo update catching up" : "Flo update scheduled hourly";
                         break;
                     case FloCommitResult::AnchorChanged:
                         status = "Cistern level reset during Flo update; retrying";
@@ -71,7 +71,7 @@ void run(void* arg) {
                         break;
                 }
             }
-            const bool failed = status != "Flo update scheduled daily" && status != "Flo update catching up";
+            const bool failed = status != "Flo update scheduled hourly" && status != "Flo update catching up";
             retryAt = failed ? finished + flo_schedule::kRetryInterval : 0;
             if (failed) ESP_LOGW(TAG, "%s", status.c_str());
             app.setFloStatus(status);

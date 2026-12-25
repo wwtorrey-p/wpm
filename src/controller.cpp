@@ -162,11 +162,11 @@ void Controller::tick(const Inputs& in) {
             }
             break;
         case State::Settling:
-            // Alarm stays asserted (F26) while Aux is open, so ignore it until the drive restarts.
-            // A running pump proves the drive has restarted, so later alarms are real faults.
+            // Ignore the alarm while settling. A running pump ends settling early;
+            // an alarm already active at that point is ignored until it clears.
             if (runOn_) {
                 state_ = State::Armed;
-                needAlarmClear_ = alarm;  // the F26 alarm may still be releasing
+                needAlarmClear_ = alarm;
             } else if ((now - settleStartMs_) >= s_.graceS * 1000u) {
                 state_ = State::Armed;
             }

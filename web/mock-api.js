@@ -9,7 +9,7 @@ export function mockApi() {
     backoffEnd: 0, curBackoffS: 0, nextBackoffS: 48 * 3600, faultCount: 3,
     totalRunS: 5 * 3600, cycleGallons: 120, cycleRunS: 1440, defaultPassword: true,
     version: '0.1.0', built: 'Oct 19 2026 09:00:00', capacityGal: 1520, maxCapacityGal: 2000,
-    floStatus: 'Flo update scheduled daily', floLastRefresh: now() - 3600,
+    floStatus: 'Flo update scheduled hourly', floLastRefresh: now() - 3600,
   };
   let settings = {
     initialBackoffH: 48, maxBackoffH: 720, graceS: 60, gpm: 5, targetGalPerDay: 50, lowLevelGal: 1400, highLevelGal: 1700,

@@ -9,6 +9,7 @@ import {
 import { Hardware } from './Hardware.jsx';
 import { Network } from './Network.jsx';
 import { DAY, productionAverage, productionHistory } from './production.js';
+import { pumpStatus } from './pumpStatus.js';
 import { Report } from './Report.jsx';
 import { Settings } from './Settings.jsx';
 
@@ -22,7 +23,6 @@ const PUMPS = {
   off: { label: 'Off', Icon: PumpOffIcon },
   on: { label: 'On', Icon: PumpOnIcon },
   fault: { label: 'Fault', Icon: FaultIcon },
-  limit: { label: 'Run limit', Icon: FaultIcon },
 };
 
 function Tile({ title, kind, def, action }) {
@@ -126,10 +126,7 @@ export function Dashboard({ onSignOut }) {
       run: () => { if (confirm('End the run-limit back-off now and allow the pump to run?')) control('skip'); },
     },
   }[mode];
-  // The drive's alarm also fires (F26) while we hold Aux open, so it only means a fault when armed.
-  const pump = !st ? 'off'
-    : isRunBackoff ? 'limit'
-      : st.state === 'armed' && st.alarm ? 'fault' : st.running ? 'on' : 'off';
+  const pump = st ? pumpStatus(st) : 'off';
 
   const today = st && st.epoch > 0 ? Math.floor(st.epoch / DAY) : null;
   const production = productionHistory(hist || []);
